@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172a">
+  <title>آکادمی پایتون | Python Academy</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, sans-serif;
+      background: #0b1020;
+      color: #f4f5ff;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #26304b;
+    }
+    .logo { font-size: 21px; font-weight: bold; color: #a78bfa; }
+    .hero {
+      max-width: 900px;
+      margin: 100px auto;
+      padding: 30px;
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 30px;
+      background: #211b42;
+      color: #c4b5fd;
+    }
+    h1 { font-size: clamp(32px, 6vw, 55px); line-height: 1.5; }
+    p { color: #aab3ca; line-height: 2.2; }
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      border: 0;
+      border-radius: 12px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    .feature {
+      padding: 24px;
+      border: 1px solid #29334d;
+      border-radius: 18px;
+      background: #151d32;
+    }
+    footer { text-align: center; padding: 35px; color: #77839f; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PYTHON ACADEMY</div>
+    <div>آموزش برنامه‌نویسی</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="tag">مسیر یادگیری از صفر تا پیشرفته</span>
+      <h1>برنامه‌نویسی را از اینجا شروع کن.</h1>
+      <p>
+        یک مسیر آموزشی جامع برای یادگیری پایتون،
+        حل تمرین، ساخت پروژه و ورود به دنیای مهندسی نرم‌افزار.
+      </p>
+      <button onclick="alert('آکادمی به‌زودی آماده شروع دوره است!')">
+        شروع یادگیری
+      </button>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>📚 آموزش جامع</h3>
+        <p>از مفاهیم اولیه تا مباحث پیشرفته پایتون.</p>
+      </div>
+      <div class="feature">
+        <h3>💻 محیط کدنویسی</h3>
+        <p>تمرین و اجرای کد در محیط آموزشی.</p>
+      </div>
+      <div class="feature">
+        <h3>🏆 پروژه و آزمون</h3>
+        <p>سنجش مهارت با تمرین‌ها و پروژه‌های واقعی.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Python Academy · نسخه اولیه</footer>
+</body>
+</html>
