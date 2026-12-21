@@ -194,16 +194,45 @@ body{background:
 .progress i{background:linear-gradient(90deg,#a99acb,#8eb9c5);box-shadow:0 0 10px rgba(155,186,205,.24)}
 .stat strong{background:linear-gradient(90deg,#f0f3fc,#b9c6dc);background-clip:text;-webkit-background-clip:text}
 @media(max-width:850px){.side{background:rgba(20,29,49,.57)}.side .navbtn{background:rgba(210,224,248,.045)}.side .navbtn.active{background:rgba(169,169,214,.18)}}
+
+/* Inline icon sprites: no external SVG dependency */
+.navicon{display:block;width:32px;height:32px;overflow:visible;flex:0 0 32px;opacity:1;filter:drop-shadow(0 2px 3px rgba(3,8,20,.22))!important}
+.navbtn{gap:12px;min-height:55px}
+.navbtn .navicon use{transform-origin:center}
+.navbtn.active .navicon{opacity:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))!important}
+@media(max-width:850px){.navicon{width:29px;height:29px;flex-basis:29px}}
 </style>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="frost" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbe9ff" stop-opacity=".94"/><stop offset=".48" stop-color="#879fc7" stop-opacity=".8"/><stop offset="1" stop-color="#536b98" stop-opacity=".94"/></linearGradient>
+ <linearGradient id="lav" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5dcff"/><stop offset=".52" stop-color="#a99bd0"/><stop offset="1" stop-color="#756b9e"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3f1f2"/><stop offset=".5" stop-color="#83b7c2"/><stop offset="1" stop-color="#547e91"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2f5fb"/><stop offset=".5" stop-color="#aab8ce"/><stop offset="1" stop-color="#71839f"/></linearGradient>
+ <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e5bd"/><stop offset=".5" stop-color="#c9a875"/><stop offset="1" stop-color="#92734c"/></linearGradient>
+</defs>
+<symbol id="home" viewBox="0 0 64 64"><path d="M8 29 32 9l24 20-5 6-4-4v22H17V31l-4 4z" fill="url(#frost)" stroke="#dce8fa" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/><path d="M26 53V38h12v15" fill="none" stroke="#435776" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="book" viewBox="0 0 64 64"><path d="M8 14q13-5 24 4 11-9 24-4v37q-13-5-24 4-11-9-24-4z" fill="url(#frost)" stroke="#dce8fa" stroke-opacity=".85" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 18v37M15 25q7-2 12 2M15 34q7-2 12 2M39 27q6-3 11-2M39 36q6-3 11-2" fill="none" stroke="#526783" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="notes" viewBox="0 0 64 64"><path d="M15 8h26l10 10v38H15z" fill="url(#lav)" stroke="#e5ddf7" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 9v12h11M23 30h20M23 39h20M23 48h14" fill="none" stroke="#625a7e" stroke-width="2.7" stroke-linecap="round"/></symbol>
+<symbol id="info" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="url(#frost)" stroke="#dce8fa" stroke-opacity=".8" stroke-width="1.5"/><path d="M32 29v16" stroke="#4e617f" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="19" r="2.8" fill="#4e617f"/></symbol>
+<symbol id="star" viewBox="0 0 64 64"><path d="m32 7 7.4 16 17.5 2-12.8 12 3.4 17L32 45l-15.5 9 3.4-17L7 25l17.6-2z" fill="url(#amber)" stroke="#f3e4c5" stroke-opacity=".85" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="url(#teal)" stroke="#d8f0f1" stroke-opacity=".85" stroke-width="1.5"/><path d="M32 17v16l11 7" fill="none" stroke="#456a7b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="folder" viewBox="0 0 64 64"><path d="M7 18q0-5 5-5h16l7 8h17q5 0 5 5v23q0 5-5 5H12q-5 0-5-5z" fill="url(#teal)" stroke="#d8f0f1" stroke-opacity=".85" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 28h48" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></symbol>
+<symbol id="code" viewBox="0 0 64 64"><rect x="7" y="10" width="50" height="44" rx="11" fill="url(#frost)" stroke="#dce8fa" stroke-opacity=".8" stroke-width="1.5"/><path d="m24 24-9 8 9 8M40 24l9 8-9 8M36 20l-8 24" fill="none" stroke="#506581" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="url(#lav)" stroke="#e5ddf7" stroke-opacity=".8" stroke-width="1.5"/><path d="M27 21q-3-2-3 3v16q0 5 4 3l15-9q4-2 0-4z" fill="#625a7e"/></symbol>
+<symbol id="settings" viewBox="0 0 64 64"><path d="m27 7 10 0 2 7q4 1 7 4l7-2 5 9-5 5q1 5-1 9l4 6-7 8-7-3q-4 3-9 3l-4 6-10-3-1-7q-5-2-7-6l-7-1-2-10 6-4q0-5 3-9l-3-7 8-6 6 4q4-2 8-2z" fill="url(#steel)" stroke="#e3eaf4" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="#667994" stroke="#e4edf7" stroke-width="2"/></symbol>
+<symbol id="lock" viewBox="0 0 64 64"><rect x="12" y="27" width="40" height="29" rx="8" fill="url(#steel)" stroke="#e5edf7" stroke-opacity=".8" stroke-width="1.5"/><path d="M21 27v-7a11 11 0 0 1 22 0v7" fill="none" stroke="#9eafc7" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="40" r="3.5" fill="#506581"/><path d="M32 43v5" stroke="#506581" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="url(#teal)" stroke="#d8f0f1" stroke-opacity=".85" stroke-width="1.5"/><path d="m19 32 9 9 18-19" fill="none" stroke="#426b77" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
 <header class="top"><div class="brand">PYTHON <span>ACADEMY</span></div><div class="topright"><span id="saveState">ذخیره‌سازی روی همین دستگاه</span><span class="pill">نسخه ۲.۰ · Glass UI</span></div></header>
 <div class="layout">
 <aside class="side"><h3>فضای یادگیری</h3><div class="navlist">
-<button class="navbtn active" id="navHome" onclick="showDashboard()"><svg class="navicon"><use href="assets/academy-icons.svg#home"/></svg><span>داشبورد</span></button>
-<button class="navbtn" id="navCourse" onclick="showCourse()"><svg class="navicon"><use href="assets/academy-icons.svg#book"/></svg><span>نقشه راه دوره</span></button>
-<button class="navbtn" id="navNotes" onclick="showNotes()"><svg class="navicon"><use href="assets/academy-icons.svg#notes"/></svg><span>یادداشت‌ها</span></button>
-<button class="navbtn" id="navAbout" onclick="showAbout()"><svg class="navicon"><use href="assets/academy-icons.svg#info"/></svg><span>درباره آکادمی</span></button>
+<button class="navbtn active" id="navHome" onclick="showDashboard()"><svg class="navicon"><use href="#home"/></svg><span>داشبورد</span></button>
+<button class="navbtn" id="navCourse" onclick="showCourse()"><svg class="navicon"><use href="#book"/></svg><span>نقشه راه دوره</span></button>
+<button class="navbtn" id="navNotes" onclick="showNotes()"><svg class="navicon"><use href="#notes"/></svg><span>یادداشت‌ها</span></button>
+<button class="navbtn" id="navAbout" onclick="showAbout()"><svg class="navicon"><use href="#info"/></svg><span>درباره آکادمی</span></button>
 </div><div class="sectionhead"><h3>مسیر دوره</h3><small id="sideCount">۰ / ۴۱</small></div><div id="sideChapters"></div></aside>
 <main class="main">
 <section class="dashboard" id="dashboard">
