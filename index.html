@@ -1,105 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10172a">
-  <title>آکادمی پایتون | Python Academy</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Tahoma, sans-serif;
-      background: #0b1020;
-      color: #f4f5ff;
-    }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #26304b;
-    }
-    .logo { font-size: 21px; font-weight: bold; color: #a78bfa; }
-    .hero {
-      max-width: 900px;
-      margin: 100px auto;
-      padding: 30px;
-      text-align: center;
-    }
-    .tag {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 30px;
-      background: #211b42;
-      color: #c4b5fd;
-    }
-    h1 { font-size: clamp(32px, 6vw, 55px); line-height: 1.5; }
-    p { color: #aab3ca; line-height: 2.2; }
-    button {
-      margin-top: 20px;
-      padding: 15px 30px;
-      border: 0;
-      border-radius: 12px;
-      background: #8b5cf6;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
-    .feature {
-      padding: 24px;
-      border: 1px solid #29334d;
-      border-radius: 18px;
-      background: #151d32;
-    }
-    footer { text-align: center; padding: 35px; color: #77839f; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172a">
+<title>آکادمی پایتون | Python Academy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#293653;--text:#f4f5ff;--muted:#9ba9c5;--violet:#9875ff;--cyan:#53d5e8;--green:#54d6a0;--red:#ff7585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1c2450 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;border-bottom:1px solid var(--line);background:#0b1020dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.brand{font-weight:900;letter-spacing:.5px;color:#c4b5fd}.brand span{color:var(--cyan)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px}.layout{max-width:1450px;margin:auto;padding:26px 3%;display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px}.side,.panel,.hero,.stat{background:linear-gradient(145deg,#17213aee,#10182bee);border:1px solid var(--line);border-radius:20px}.side{padding:18px;height:calc(100vh - 115px);position:sticky;top:92px;overflow:auto}.side h3{font-size:13px;color:var(--muted);margin:4px 8px 14px}.navbtn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;background:transparent;border:0;color:#d9e0f4;padding:12px;border-radius:11px;margin:3px 0}.navbtn.active,.navbtn:hover{background:#293256;color:white}.navbtn small{color:var(--muted)}.main{min-width:0}.hero{padding:28px;margin-bottom:18px;position:relative;overflow:hidden}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold}.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.6;margin:12px 0}.hero p{color:var(--muted);line-height:2;max-width:760px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:12px 17px;background:var(--violet);color:white;font-weight:bold}.btn.secondary{background:#263250;border:1px solid #3b496c}.btn.success{background:#167c62}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:16px}.stat strong{font-size:24px;display:block;margin-bottom:7px}.stat span{font-size:12px;color:var(--muted)}.progress{height:8px;border-radius:20px;background:#26314b;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));width:0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.sectionhead h2{font-size:19px}.muted{color:var(--muted)}.coursegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chapter{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:16px;cursor:pointer;transition:.2s}.chapter:hover{border-color:var(--violet);transform:translateY(-2px)}.chapter.locked{opacity:.58}.chaptertop{display:flex;justify-content:space-between;gap:8px}.chapter h3{font-size:15px;line-height:1.8;margin:12px 0 6px}.chapter p{font-size:12px;line-height:1.9;color:var(--muted);margin:0}.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#29244d;color:#c9baff;height:max-content}.lessonview{display:none}.lessonview.show{display:block}.dashboard.hide{display:none}.lessonhead{padding:22px;margin-bottom:14px}.lessonhead h2{line-height:1.8}.lessonbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);gap:14px}.panel{padding:20px;min-width:0}.lessontext{line-height:2.15;color:#dce4f8}.lessontext h3{color:#fff}.codewrap{direction:ltr;text-align:left;border:1px solid #34415f;border-radius:12px;overflow:hidden;margin:12px 0}.CodeMirror{height:280px;font-size:14px;direction:ltr;text-align:left}.editorfallback{width:100%;min-height:280px;background:#111827;color:#e6e9f4;border:0;padding:15px;direction:ltr;text-align:left;resize:vertical}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar .btn{padding:10px 13px;font-size:13px}.output{background:#080d18;border:1px solid #2a3650;border-radius:12px;min-height:80px;padding:13px;white-space:pre-wrap;direction:ltr;text-align:left;color:#b9f5d4;font:13px/1.8 monospace;overflow:auto}.status{padding:12px;border-radius:11px;background:#202b43;color:var(--muted);font-size:13px;line-height:1.9;margin-top:12px}.status.ok{background:#12392f;color:#8cf0c2}.status.bad{background:#421f30;color:#ffb4c0}.task{background:#1a2540;border:1px solid #354363;border-radius:13px;padding:14px;line-height:2}.note{width:100%;min-height:130px;background:#0c1426;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.8}.lessonlist{display:grid;gap:8px}.lessonitem{padding:12px;border:1px solid var(--line);border-radius:11px;background:#111a2d;color:#dfe5f6;text-align:right;display:flex;justify-content:space-between;gap:8px}.lessonitem.current{border-color:var(--violet);background:#29234b}.lessonitem:disabled{opacity:.48;cursor:not-allowed}.footer{text-align:center;color:#75839f;padding:35px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;background:#202b43;border:1px solid #465578;border-radius:12px;padding:13px 18px;display:none;z-index:9}.loading{color:var(--cyan);font-size:12px}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:14px}.side{position:static;height:auto}.side .navlist{display:grid;grid-template-columns:repeat(2,1fr)}.lessonbody{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.coursegrid{grid-template-columns:1fr}.top{padding:0 4%;height:62px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">PYTHON ACADEMY</div>
-    <div>آموزش برنامه‌نویسی</div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <span class="tag">مسیر یادگیری از صفر تا پیشرفته</span>
-      <h1>برنامه‌نویسی را از اینجا شروع کن.</h1>
-      <p>
-        یک مسیر آموزشی جامع برای یادگیری پایتون،
-        حل تمرین، ساخت پروژه و ورود به دنیای مهندسی نرم‌افزار.
-      </p>
-      <button onclick="alert('آکادمی به‌زودی آماده شروع دوره است!')">
-        شروع یادگیری
-      </button>
-    </section>
-
-    <section class="features">
-      <div class="feature">
-        <h3>📚 آموزش جامع</h3>
-        <p>از مفاهیم اولیه تا مباحث پیشرفته پایتون.</p>
-      </div>
-      <div class="feature">
-        <h3>💻 محیط کدنویسی</h3>
-        <p>تمرین و اجرای کد در محیط آموزشی.</p>
-      </div>
-      <div class="feature">
-        <h3>🏆 پروژه و آزمون</h3>
-        <p>سنجش مهارت با تمرین‌ها و پروژه‌های واقعی.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>Python Academy · نسخه اولیه</footer>
-</body>
-</html>
+<header class="top"><div class="brand">PYTHON <span>ACADEMY</span></div><div class="topright"><span id="saveState">ذخیره‌سازی روی همین دستگاه</span><span class="pill">نسخه ۱.۰</span></div></header>
+<div class="layout">
+<aside class="side"><h3>فضای یادگیری</h3><div class="navlist">
+<button class="navbtn active" id="navHome" onclick="showDashboard()">⌂ <span>داشبورد</span></button>
+<button class="navbtn" onclick="showCourse()">▤ <span>نقشه راه دوره</span></button>
+<button class="navbtn" onclick="showNotes()">✎ <span>یادداشت‌ها</span></button>
+<button class="navbtn" onclick="showAbout()">ⓘ <span>درباره آکادمی</span></button>
+</div><div class="sectionhead"><h3>مسیر دوره</h3><small id="sideCount">۰ / ۲۷</small></div><div id="sideChapters"></div></aside>
+<main class="main">
+<section class="dashboard" id="dashboard">
+<div class="hero"><div class="eyebrow">یادگیری مهارت‌محور · PYTHON 3</div><h1>از اولین خط کد تا ساخت نرم‌افزار</h1><p>یک مسیر ساختاریافته برای یادگیری برنامه‌نویسی پایتون؛ درس بخوان، کد را اجرا کن، تمرین را حل کن و با پروژه‌ها مهارتت را تثبیت کن.</p><div class="actions"><button class="btn" onclick="continueLearning()">ادامه یادگیری ←</button><button class="btn secondary" onclick="showCourse()">مشاهده نقشه راه</button></div></div>
+<div class="stats"><div class="stat"><strong id="doneLessons">۰</strong><span>درس تکمیل‌شده</span></div><div class="stat"><strong id="doneChapters">۰ / ۲۷</strong><span>فصل تکمیل‌شده</span></div><div class="stat"><strong id="percent">۰٪</strong><span>پیشرفت کل</span><div class="progress"><i id="progressBar"></i></div></div></div>
+<div class="sectionhead"><h2>نقشه راه یادگیری</h2><span class="muted">۲۷ فصل · از پایه تا پیشرفته</span></div><div class="coursegrid" id="chapterGrid"></div>
+</section>
+<section class="lessonview" id="lessonView">
+<div class="panel lessonhead"><div class="eyebrow" id="lessonMeta">فصل ۱ · درس ۱</div><h2 id="lessonTitle"></h2><p class="muted" id="lessonDesc"></p></div>
+<div class="lessonbody">
+<div class="panel"><div class="lessontext" id="lessonContent"></div><div class="task"><b>🎯 تمرین این درس</b><p id="taskText"></p><small class="muted">برای باز شدن درس بعدی، برنامه را اجرا کن و خروجی مورد انتظار را بگیر.</small></div><div class="toolbar"><button class="btn secondary" onclick="prevLesson()">درس قبلی</button><button class="btn" onclick="checkExercise()">بررسی تمرین و ادامه</button><button class="btn secondary" onclick="nextLesson()">درس بعدی</button></div><div id="lessonStatus" class="status">تمرین را در محیط کدنویسی اجرا کن.</div><div class="sectionhead"><h3>یادداشت شخصی</h3></div><textarea class="note" id="lessonNote" placeholder="نکته‌ها، سؤال‌ها و خلاصه این درس را اینجا بنویس..."></textarea><button class="btn secondary" onclick="saveNote()">ذخیره یادداشت</button></div>
+<div class="panel"><div class="sectionhead"><h3>محیط اجرای Python 3</h3><span class="loading" id="runtimeStatus">در حال آماده‌سازی مفسر...</span></div><div class="codewrap"><textarea id="codeEditor" class="editorfallback">print("Hello, Python!")</textarea></div><div class="toolbar"><button class="btn" onclick="runCode()">▶ اجرای کد</button><button class="btn secondary" onclick="resetCode()">بازنشانی کد</button><button class="btn secondary" onclick="clearOutput()">پاک‌کردن خروجی</button></div><div class="sectionhead"><h3>خروجی برنامه</h3><small class="muted">stdout / stderr</small></div><pre class="output" id="output">خروجی اجرای برنامه اینجا نمایش داده می‌شود.</pre><div class="status">مفسر Python با Pyodide داخل مرورگر اجرا می‌شود. کد روی دستگاه اجرا می‌شود و به سرور ارسال نمی‌شود. برای اجرای اولیه به اینترنت نیاز است.</div></div>
+</div>
+<div class="panel" style="margin-top:14px"><div class="sectionhead"><h3>درس‌های این فصل</h3><span class="muted" id="chapterProgressLabel"></span></div><div class="lessonlist" id="lessonList"></div><div class="task" style="margin-top:15px"><b>🏁 پروژه پایان فصل</b><p id="projectText"></p><p class="muted">پس از تکمیل درس‌های فصل، پروژه را در ویرایشگر اجرا کن و دکمه بررسی پروژه را بزن.</p><button class="btn success" onclick="checkProject()">بررسی پروژه و بازکردن فصل بعد</button><div id="projectStatus" class="status">پروژه هنوز تأیید نشده است.</div></div></div>
+</section>
+<section class="lessonview" id="notesView"><div class="panel"><h2>یادداشت‌های من</h2><p class="muted">یادداشت‌هایی که برای درس‌ها ذخیره کرده‌ای.</p><div id="allNotes"></div></div></section>
+<section class="lessonview" id="aboutView"><div class="panel"><h2>درباره آکادمی</h2><p class="lessontext">این نسخه، پایه مستقل آکادمی آموزش Python است. دوره ۲۷ فصل دارد و پیشرفت، یادداشت‌ها و قفل‌های آموزشی در حافظه مرورگر همین دستگاه ذخیره می‌شوند.</p><p class="lessontext">اجرای کد با Pyodide و Python 3 در مرورگر انجام می‌شود. ارزیابی فعلی تمرین‌ها بر اساس خروجی مورد انتظار است؛ هنوز ارزیاب هوش مصنوعی، حساب کاربری، همگام‌سازی ابری یا ذخیره‌سازی بین دستگاه‌ها فعال نشده است.</p><p class="lessontext">برای حفظ پیشرفت، از همان مرورگر و دستگاه استفاده کن و داده‌های سایت را پاک نکن.</p></div></section>
+</main></div><div class="footer">Python Academy · مسیر یادگیری برنامه‌نویسی و مهندسی نرم‌افزار</div><div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script><script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script>
+const chapters=[
+["آشنایی با برنامه‌نویسی و Python","مفهوم الگوریتم، نصب و اجرای پایتون، محیط توسعه","مبانی و شروع"],
+["متغیرها و انواع داده","نام‌گذاری، عددها، رشته‌ها، بولین و تبدیل نوع","مبانی زبان"],
+["ورودی، خروجی و عملگرها","دریافت داده، چاپ قالب‌بندی‌شده و محاسبات","مبانی زبان"],
+["شرط‌ها و تصمیم‌گیری","if، elif، else، عملگرهای مقایسه‌ای و منطقی","کنترل جریان"],
+["حلقه‌ها","for، while، range، break و continue","کنترل جریان"],
+["رشته‌ها","اندیس، برش، متدها، قالب‌بندی و پردازش متن","ساختار داده"],
+["لیست‌ها و تاپل‌ها","ساخت، پیمایش، تغییر و عملیات مجموعه‌ای","ساختار داده"],
+["دیکشنری و مجموعه‌ها","کلید و مقدار، set، عضویت و کاربردها","ساختار داده"],
+["توابع","تعریف تابع، پارامتر، مقدار بازگشتی و دامنه","طراحی برنامه"],
+["ماژول‌ها و کتابخانه استاندارد","import، ساخت ماژول و استفاده از کتابخانه‌ها","طراحی برنامه"],
+["مدیریت خطا و استثناها","try، except، finally و ساخت خطای اختصاصی","برنامه‌نویسی مطمئن"],
+["کار با فایل‌ها","خواندن، نوشتن، مسیرها و مدیریت فایل","ورودی و خروجی"],
+["برنامه‌نویسی شی‌گرا ۱","کلاس، شیء، ویژگی و متد","شی‌گرایی"],
+["برنامه‌نویسی شی‌گرا ۲","وراثت، ترکیب، چندریختی و متدهای ویژه","شی‌گرایی"],
+["ساختارهای داده و الگوریتم","جست‌وجو، مرتب‌سازی، پشته، صف و پیچیدگی","الگوریتم"],
+["توابع پیشرفته Python","lambda، scope، closure، decorator","پیشرفته"],
+["تکرارگرها و مولدها","iterator، generator و yield","پیشرفته"],
+["مدیریت محیط و بسته‌ها","venv، pip، وابستگی‌ها و ساختار پروژه","ابزار حرفه‌ای"],
+["تست و اشکال‌زدایی","assert، unittest، تست واحد و دیباگ","کیفیت نرم‌افزار"],
+["عبارت‌های منظم و پردازش داده","regex، JSON، CSV و داده‌های ساختاریافته","پردازش داده"],
+["شبکه و ارتباطات","مبانی HTTP، درخواست‌ها و کار با API","شبکه"],
+["پایگاه داده","SQL، SQLite، CRUD و طراحی ساده داده","ذخیره‌سازی"],
+["هم‌زمانی و ناهمگامی","thread، process، async و await","سیستم‌ها"],
+["برنامه‌نویسی وب با Python","مفاهیم backend، route و API","توسعه وب"],
+["علم داده و محاسبات","NumPy، تحلیل داده و مصورسازی مقدماتی","داده و محاسبات"],
+["معماری نرم‌افزار و الگوها","ماژولارکردن، اصول طراحی و الگوهای رایج","مهندسی نرم‌افزار"],
+["پروژه نهایی و مسیر کامپایلر","ساخت پروژه کامل و آشنایی با lexer، parser و compiler","مسیر تخصصی"]
+];
+const lessonTopics=[
+["الگوریتم چیست؟","Python چیست؟","اولین برنامه"],
+["متغیر و نام‌گذاری","عددها و محاسبات","رشته و مقدار منطقی"],
+["print و خروجی","input و تبدیل ورودی","f-string و قالب‌بندی"],
+["if و تورفتگی","elif و else","شرط‌های ترکیبی"],
+["حلقه for","حلقه while","break و continue"],
+["ساختار رشته","اندیس و برش","متدهای رشته"],
+["ساخت و دسترسی به لیست","افزودن و حذف","تاپل و پیمایش"],
+["دیکشنری","مجموعه set","عملیات مجموعه‌ها"],
+["تعریف تابع","پارامتر و آرگومان","return و دامنه"],
+["ماژول و import","کتابخانه استاندارد","ساخت ماژول شخصی"],
+["مفهوم استثنا","try و except","finally و raise"],
+["بازکردن فایل","خواندن و نوشتن","مدیریت امن فایل"],
+["کلاس و نمونه","ویژگی و متد","سازنده __init__"],
+["وراثت","چندریختی","ترکیب و بازنویسی"],
+["جست‌وجوی خطی","مرتب‌سازی","پیچیدگی زمانی"],
+["lambda و scope","closure","decorator"],
+["iterator","ساخت generator","yield و مصرف مولد"],
+["محیط مجازی","نصب بسته با pip","مدیریت وابستگی"],
+["assert و تست","unittest","اشکال‌زدایی"],
+["الگوهای regex","JSON","CSV"],
+["مفهوم درخواست HTTP","کار با API","مدیریت پاسخ‌ها"],
+["جدول و رکورد","عملیات CRUD","اتصال SQLite"],
+["thread و process","async و await","کارهای هم‌زمان"],
+["مسیر و route","ساخت API","ساختار backend"],
+["آرایه‌ها","تحلیل ساده داده","نمودار و تفسیر"],
+["تقسیم مسئولیت","اصول طراحی","الگوهای معماری"],
+["چرخه ساخت کامپایلر","تحلیل واژگانی و نحوی","پروژه پایانی"]
+];
+const examples=[
+['print("الگوریتم یعنی مجموعه‌ای از گام‌ها")','print("Python 3")','print("Hello, Python!")'],
+['name = "Ali"\nprint(name)','number = 12\nprint(number + 8)','active = True\nprint(active)'],
+['print("سلام")','age = 15\nprint(age)','name = "Ali"\nprint(f"سلام {name}")'],
+['x = 7\nif x > 5:\n    print("بزرگ‌تر")','score = 18\nif score >= 18:\n    print("عالی")\nelse:\n    print("ادامه بده")','print(5 > 2 and 8 > 3)'],
+['for i in range(1, 4):\n    print(i)','i = 1\nwhile i <= 3:\n    print(i)\n    i += 1','for i in range(5):\n    if i == 3:\n        break\n    print(i)'],
+['word = "Python"\nprint(len(word))','word = "Python"\nprint(word[0])','word = "python"\nprint(word.upper())']
+];
+const outputFor=(c,l)=>{if(c===0&&l===0)return"الگوریتم یعنی مجموعه‌ای از گام‌ها";if(c===0&&l===1)return"Python 3";if(c===0&&l===2)return"Hello, Python!";if(c===1&&l===0)return"Ali";if(c===1&&l===1)return"20";if(c===1&&l===2)return"True";if(c===2&&l===0)return"سلام";if(c===2&&l===1)return"15";if(c===2&&l===2)return"سلام Ali";if(c===3&&l===0)return"بزرگ‌تر";if(c===3&&l===1)return"عالی";if(c===3&&l===2)return"True";if(c===4&&l===0)return"1\n2\n3";if(c===4&&l===1)return"1\n2\n3";if(c===4&&l===2)return"0\n1\n2";if(c===5&&l===0)return"6";if(c===5&&l===1)return"P";if(c===5&&l===2)return"PYTHON";return"درس "+(c+1)+" - "+(l+1)};
+const defaultCode=(c,l)=>{const samples=examples[c]?.[l];if(samples)return samples;return 'print("تمرین فصل '+(c+1)+'")\nprint("درس '+(l+1)+'")'};
+const expected=(c,l)=>{if(c<6)return outputFor(c,l);return"درس "+(c+1)+" - "+(l+1)};
+let state=JSON.parse(localStorage.getItem("pyacademy-v1")||'{"done":{},"projects":{},"notes":{},"last":[0,0]}');
+let pyodide=null,editor=null,currentC=0,currentL=0,lastOutput="",runtimePromise=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("pyacademy-v1",JSON.stringify(state));$("saveState").textContent="پیشرفت ذخیره شد ✓"}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>{$("toast").style.display="none"},2400)}
+function key(c,l){return c+"-"+l}
+function totalDone(){return Object.keys(state.done).filter(k=>state.done[k]).length}
+function chapterDone(c){return !!state.projects[c]}
+function canOpen(c){return c===0||chapterDone(c-1)}
+function render(){let d=totalDone(),chap=chapters.filter((_,i)=>chapterDone(i)).length,p=Math.round(d/81*100);$("doneLessons").textContent=d;$("doneChapters").textContent=chap+" / 27";$("percent").textContent=p+"٪";$("progressBar").style.width=p+"%";$("sideCount").textContent=chap+" / ۲۷";$("chapterGrid").innerHTML=chapters.map((x,i)=>'<div class="chapter '+(!canOpen(i)?"locked":"")+'" onclick="openChapter('+i+')"><div class="chaptertop"><span class="tag">فصل '+(i+1)+'</span><span class="muted">'+(chapterDone(i)?"✓ تکمیل‌شده":canOpen(i)?"باز":"🔒 قفل")+'</span></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><div class="progress"><i style="width:'+chapterPercent(i)+'%"></i></div></div>').join("");$("sideChapters").innerHTML=chapters.map((x,i)=>'<button class="navbtn" onclick="openChapter('+i+')" '+(!canOpen(i)?"disabled":"")+'><span>'+(i+1)+'. '+x[0]+'</span><small>'+(chapterDone(i)?"✓":canOpen(i)?"↗":"🔒")+'</small></button>').join("")}
+function chapterPercent(c){let n=0;for(let l=0;l<3;l++)if(state.done[key(c,l)])n++;return n/3*100}
+function hideViews(){["dashboard","lessonView","notesView","aboutView"].forEach(x=>$(x).classList.add(x==="dashboard"?"hide":""));$("dashboard").classList.add("hide");["lessonView","notesView","aboutView"].forEach(x=>$(x).classList.remove("show"))}
+function showDashboard(){hideViews();$("dashboard").classList.remove("hide");render()}
+function showCourse(){showDashboard();$("chapterGrid").scrollIntoView({behavior:"smooth"})}
+function showNotes(){hideViews();$("notesView").classList.add("show");$("allNotes").innerHTML=Object.entries(state.notes).filter(([k,v])=>v.trim()).map(([k,v])=>{let [c,l]=k.split("-").map(Number);return '<div class="task" style="margin:10px 0"><b>فصل '+(c+1)+' · '+lessonTopics[c][l]+'</b><p>'+escapeHtml(v).replace(/\n/g,"<br>")+'</p></div>'}).join("")||'<p class="muted">هنوز یادداشتی ذخیره نشده است.</p>'}
+function showAbout(){hideViews();$("aboutView").classList.add("show")}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function continueLearning(){let [c,l]=state.last||[0,0];if(!canOpen(c)){c=0;l=0}openLesson(c,l)}
+function openChapter(c){if(!canOpen(c)){toast("برای بازشدن این فصل، پروژه فصل قبلی را کامل کن.");return}openLesson(c,0)}
+function openLesson(c,l){if(!canOpen(c)){toast("این فصل هنوز قفل است.");return}if(l>0&&!state.done[key(c,l-1)]&&!state.done[key(c,l)]){toast("اول تمرین درس قبلی را با موفقیت بگذران.");return}currentC=c;currentL=l;state.last=[c,l];persist();hideViews();$("lessonView").classList.add("show");$("lessonMeta").textContent="فصل "+(c+1)+" از ۲۷ · درس "+(l+1)+" از ۳";$("lessonTitle").textContent=lessonTopics[c][l];$("lessonDesc").textContent=chapters[c][1];$("lessonContent").innerHTML=lessonHTML(c,l);$("taskText").textContent=taskDescription(c,l);$("lessonNote").value=state.notes[key(c,l)]||"";$("lessonStatus").className="status";$("lessonStatus").textContent=state.done[key(c,l)]?"این درس قبلاً تکمیل شده است. می‌توانی دوباره تمرین کنی.":"تمرین را در محیط کدنویسی اجرا کن.";if(editor)editor.toTextArea();$("codeEditor").value=defaultCode(c,l);editor=window.CodeMirror?CodeMirror.fromTextArea($("codeEditor"),{mode:"python",theme:"dracula",lineNumbers:true,indentUnit:4,tabSize:4,matchBrackets:true}):null;renderLessonList();$("projectText").textContent="یک برنامه کوچک مرتبط با موضوع فصل «"+chapters[c][0]+"» بساز. خروجی پروژه باید دقیقاً این دو خط باشد:\nAcademy Project "+(c+1)+"\nCompleted";$("projectStatus").textContent=chapterDone(c)?"پروژه این فصل قبلاً تأیید شده است.":"پروژه هنوز تأیید نشده است.";ensureRuntime()}
+function lessonHTML(c,l){let topic=lessonTopics[c][l];let intro="در این درس با «"+topic+"» آشنا می‌شوی. ابتدا مفهوم را بفهم، نمونه را اجرا کن و سپس تمرین را خودت حل کن.";let sample=defaultCode(c,l);return '<h3>هدف درس</h3><p>'+intro+'</p><h3>روش یادگیری</h3><p>۱. کد نمونه را در ویرایشگر اجرا کن. ۲. هر خط را تغییر بده و نتیجه را مشاهده کن. ۳. تمرین پایین صفحه را بدون کپی‌کردن پاسخ حل کن.</p><h3>نمونه کد</h3><pre class="output">'+escapeHtml(sample)+'</pre><p>پایتون کد را از بالا به پایین اجرا می‌کند. فاصله‌گذاری (indentation) در بلوک‌های کد اهمیت دارد و معمولاً از چهار فاصله استفاده می‌کنیم.</p><h3>نکته مهندسی</h3><p>کد خوب فقط کدی نیست که اجرا شود؛ باید خوانا، قابل آزمایش و قابل نگهداری هم باشد.</p>'}
+function taskDescription(c,l){if(c===0&&l===2)return'برنامه‌ای بنویس که دقیقاً عبارت Hello, Python! را چاپ کند.';if(c===1&&l===1)return'متغیر number را برابر 12 قرار بده و حاصل جمع آن با 8 را چاپ کن.';if(c===2&&l===2)return'با f-string عبارت سلام Ali را چاپ کن.';return'کدی بنویس که خروجی مورد انتظار تمرین را دقیقاً تولید کند: «'+expected(c,l)+'». کد باید بدون خطا اجرا شود.'}
+function renderLessonList(){$("lessonList").innerHTML=lessonTopics[currentC].map((t,l)=>'<button class="lessonitem '+(l===currentL?"current":"")+'" onclick="openLesson('+currentC+','+l+')" '+(l>0&&!state.done[key(currentC,l-1)]&&!state.done[key(currentC,l)]?"disabled":"")+'><span>'+(l+1)+'. '+t+'</span><span>'+(state.done[key(currentC,l)]?"✓ تکمیل":l===0||state.done[key(currentC,l-1)]?"باز":"🔒")+'</span></button>').join("");$("chapterProgressLabel").textContent=Object.keys(state.done).filter(k=>k.startsWith(currentC+"-")&&state.done[k]).length+" / 3 درس"}
+function getCode(){return editor?editor.getValue():$("codeEditor").value}
+function setCode(v){if(editor)editor.setValue(v);else $("codeEditor").value=v}
+async function ensureRuntime(){if(pyodide)return;if(runtimePromise)return runtimePromise;$("runtimeStatus").textContent="در حال بارگذاری Python 3...";runtimePromise=(async()=>{try{if(!window.loadPyodide)throw Error("کتابخانه Pyodide بارگذاری نشد. اینترنت یا دسترسی به CDN را بررسی کن.");pyodide=await loadPyodide();$("runtimeStatus").textContent="Python 3 آماده است ✓";}catch(e){$("runtimeStatus").textContent="مفسر آماده نشد";$("output").textContent=String(e);runtimePromise=null;}})();return runtimePromise}
+async function runCode(){await ensureRuntime();if(!pyodide){toast("مفسر هنوز آماده نیست.");return}const code=getCode();$("output").textContent="در حال اجرا...";try{pyodide.runPython("import sys, io\n__academy_out = io.StringIO()\n__academy_oldout = sys.stdout\nsys.stdout = __academy_out");await pyodide.runPythonAsync(code);const out=pyodide.runPython("__academy_out.getvalue()");pyodide.runPython("sys.stdout = __academy_oldout");lastOutput=out.replace(/\r\n/g,"\n").trimEnd();$("output").textContent=lastOutput||"(برنامه خروجی چاپی نداشت)";}catch(e){try{pyodide.runPython("sys.stdout = __academy_oldout")}catch(_){}lastOutput="";$("output").textContent=String(e);}}
+async function checkExercise(){await runCode();if(!pyodide)return;let actual=lastOutput.trim(),want=expected(currentC,currentL).trim();if(actual===want){state.done[key(currentC,currentL)]=true;persist();$("lessonStatus").className="status ok";$("lessonStatus").textContent="آفرین! خروجی درست است و این درس تکمیل شد. درس بعدی باز شد.";renderLessonList();render();toast("تمرین با موفقیت تأیید شد!")}else{$("lessonStatus").className="status bad";$("lessonStatus").textContent="خروجی هنوز با پاسخ مورد انتظار یکسان نیست. خروجی مورد انتظار: "+want+" — کدت را اصلاح و دوباره اجرا کن."}}
+async function checkProject(){if(!lessonTopics[currentC].every((_,l)=>state.done[key(currentC,l)])){$("projectStatus").className="status bad";$("projectStatus").textContent="اول باید هر سه تمرین این فصل را تکمیل کنی.";return}await runCode();let want="Academy Project "+(currentC+1)+"\nCompleted";if(lastOutput.trim()===want){state.projects[currentC]=true;persist();$("projectStatus").className="status ok";$("projectStatus").textContent="پروژه تأیید شد! فصل بعدی باز شد. تبریک!";render();toast("فصل بعدی باز شد!")}else{$("projectStatus").className="status bad";$("projectStatus").textContent="برای تأیید نسخه اولیه پروژه، خروجی باید دقیقاً این باشد:\n"+want}}
+function resetCode(){setCode(defaultCode(currentC,currentL));clearOutput()}
+function clearOutput(){$("output").textContent="خروجی پاک شد.";lastOutput=""}
+function prevLesson(){if(currentL>0)openLesson(currentC,currentL-1);else if(currentC>0&&canOpen(currentC-1))openLesson(currentC-1,2)}
+function nextLesson(){if(currentL<2){if(state.done[key(currentC,currentL)])openLesson(currentC,currentL+1);else toast("اول تمرین این درس را تکمیل کن.")}else if(chapterDone(currentC+0)){if(currentC<26)openLesson(currentC+1,0)}else toast("ابتدا پروژه پایان فصل را تأیید کن.")}
+function saveNote(){state.notes[key(currentC,currentL)]=$("lessonNote").value;persist();toast("یادداشت ذخیره شد.")}
+showDashboard();ensureRuntime();
+</script></body></html>
