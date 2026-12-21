@@ -640,11 +640,14 @@ async function signInGoogle(){if(!academySupabase){toast("سرویس حساب ه
 async function academySignOut(){if(!academySupabase)return;await academySupabase.auth.signOut();academyUser=null;showAuthGate()}
 async function loadCloudProgress(){
  if(!academyUser)return;
- try{const {data,error}=await academySupabase.from("academy_progress").select("progress").eq("user_id",academyUser.id).maybeSingle();if(error)throw error;if(data?.progress){localStorage.setItem("academyProgress",JSON.stringify(data.progress));location.reload()}}catch(e){console.warn("Cloud progress load:",e)}
+ try{const {data,error}=await academySupabase.from("academy_progress").select("progress").eq("user_id",academyUser.id).maybeSingle();if(error)throw error;if(data?.progress){localStorage.setItem("pyacademy-v1",JSON.stringify(data.progress));location.reload()}}catch(e){console.warn("Cloud progress load:",e)}
 }
 async function saveCloudProgress(progress){
  if(!academyUser||!academySupabase)return;
  const {error}=await academySupabase.from("academy_progress").upsert({user_id:academyUser.id,progress,updated_at:new Date().toISOString()});if(error)console.warn("Cloud progress save:",error)
 }
+
+const academyOriginalSetItem=Storage.prototype.setItem;
+Storage.prototype.setItem=function(key,value){academyOriginalSetItem.call(this,key,value);if(key==="pyacademy-v1"&&academyUser){try{saveCloudProgress(JSON.parse(value))}catch(e){console.warn(e)}}};
 window.addEventListener("load",initAcademyAuth);
 </script></body></html>
