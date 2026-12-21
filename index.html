@@ -273,6 +273,56 @@ body[data-theme="light"] .output{background:#202b3c;color:#c5f5d9;border-color:r
 body[data-theme="light"] .CodeMirror{background:#202b3c;color:#edf3ff}body[data-theme="light"] .CodeMirror-gutters{background:#263348;border-color:#3d4c65}
 body[data-theme="light"] .editorfallback{background:#202b3c;color:#edf3ff}
 body[data-theme="light"] .lessonhead h2{color:#26334b}
+
+/* ===== unified premium controls, supplied monochrome backgrounds, clean lesson workspace ===== */
+body{background:radial-gradient(ellipse 54% 54% at 50% 49%,rgba(164,166,171,.30) 0%,rgba(121,124,131,.15) 32%,transparent 72%),linear-gradient(135deg,#fdfdfd 0%,#f2f2f3 48%,#e8e9eb 100%);background-attachment:fixed}
+body[data-theme="dark"]{background:radial-gradient(ellipse 55% 58% at 18% 48%,rgba(112,114,119,.48) 0%,rgba(70,72,77,.26) 30%,transparent 70%),linear-gradient(115deg,#262729 0%,#111214 52%,#08090a 100%);background-attachment:fixed}
+body:before{display:none}
+.layout{grid-template-columns:minmax(230px,258px) minmax(0,1fr);gap:18px;padding:20px clamp(12px,2.4vw,34px);max-width:1520px}
+.side{height:calc(100dvh - 106px);top:88px;padding:14px}
+.main{min-width:0}
+.lessonbody{grid-template-columns:minmax(0,1fr);gap:13px}
+.lessonbody>.panel{width:100%;min-width:0}
+.lessonbody>.panel:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.45fr);column-gap:16px;align-items:start}
+.lessonbody>.panel:nth-child(2)>.sectionhead:first-child,.lessonbody>.panel:nth-child(2)>.codewrap,.lessonbody>.panel:nth-child(2)>.toolbar{grid-column:1}
+.lessonbody>.panel:nth-child(2)>.sectionhead:nth-of-type(2),.lessonbody>.panel:nth-child(2)>.output,.lessonbody>.panel:nth-child(2)>.status{grid-column:2}
+.lessonbody>.panel:nth-child(2)>.sectionhead:nth-of-type(2){grid-row:1}
+.lessonbody>.panel:nth-child(2)>.output{grid-row:2;min-height:210px;max-height:340px}
+.lessonbody>.panel:nth-child(2)>.status{grid-row:3}
+.CodeMirror{height:340px}
+.editorfallback{min-height:340px}
+.panel,.side,.hero,.stat,.chapter,.task,.lessonitem,.note,.status,.output{border-radius:20px}
+.settingsPanel{max-width:920px;margin-inline:auto}
+.settingsGroup{margin-top:23px;padding-top:18px;border-top:1px solid var(--stroke);display:grid;gap:12px}
+.settingsGroup h3{margin:0}
+.settingsChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.settingChoice{display:grid;grid-template-columns:66px 1fr;grid-template-rows:auto auto;gap:3px 12px;align-items:center;text-align:right;padding:13px;border:1px solid var(--stroke);border-radius:17px;background:var(--surface-soft);color:var(--text);box-shadow:0 5px 16px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.16)}
+.settingChoice .themePreview{grid-row:1/3;width:66px;height:48px;border-radius:12px;border:1px solid rgba(130,145,170,.25)}
+.lightPreview{background:radial-gradient(ellipse at 50% 50%,#c9c9cc,#fff 75%)}
+.darkPreview{background:radial-gradient(ellipse at 20% 50%,#66676a,#101113 78%)}
+.settingChoice small,.settingRow small{display:block;color:var(--muted);font-size:11px;line-height:1.8}
+.settingRow{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px;border:1px solid var(--stroke);border-radius:15px;background:var(--surface-soft)}
+.settingRow input{width:20px;height:20px;accent-color:#8291c7;flex:0 0 auto}
+.aiNotice{padding:15px;border-radius:16px;border:1px solid rgba(190,160,100,.28);background:rgba(170,135,70,.08);line-height:2}
+.aiNotice p{margin:6px 0 0;color:var(--muted);font-size:13px}
+button.btn,button.navbtn,button.themeToggle,button.settingChoice,button.lessonitem{min-height:43px;border:1px solid rgba(220,230,250,.2);border-radius:15px;box-shadow:0 7px 17px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);transition:transform .18s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.btn.secondary{background:linear-gradient(145deg,rgba(135,151,183,.24),rgba(80,96,130,.18));border-color:rgba(215,226,248,.24);color:var(--text)}
+button.btn.success{background:linear-gradient(145deg,#5d9d8e,#477d80);border-color:rgba(208,242,235,.3)}
+button.btn:not(.secondary):not(.success){background:linear-gradient(145deg,#9298c8,#697da9);border-color:rgba(225,231,255,.3)}
+button.navbtn{background:rgba(160,175,205,.08);border-color:rgba(210,222,245,.08);box-shadow:0 5px 14px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.12)}
+button.navbtn.active{background:linear-gradient(145deg,rgba(148,151,198,.32),rgba(109,146,166,.22));border-color:rgba(218,228,248,.25);box-shadow:0 7px 18px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.23)}
+button.btn:hover,button.navbtn:hover,button.settingChoice:hover,button.lessonitem:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 9px 22px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.25)}
+body[data-theme="light"] .btn,body[data-theme="light"] .navbtn,body[data-theme="light"] .settingChoice,body[data-theme="light"] .lessonitem{box-shadow:0 7px 17px rgba(36,45,65,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+body[data-theme="light"] .btn.secondary{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(224,230,240,.7));color:#39465f;border-color:rgba(82,96,124,.22)}
+body[data-theme="light"] .navbtn{background:rgba(255,255,255,.4);border-color:rgba(80,96,125,.1);color:#46536c}
+body[data-theme="light"] .navbtn.active{background:linear-gradient(145deg,rgba(211,214,238,.9),rgba(205,224,230,.8));color:#2e3c55}
+body[data-theme="light"] .settingChoice,body[data-theme="light"] .settingRow{background:rgba(255,255,255,.55);color:#27344b;border-color:rgba(85,99,126,.17)}
+body[data-theme="light"] .aiNotice{color:#4b4436}
+@media(max-width:1000px){.lessonbody>.panel:nth-child(2){grid-template-columns:1fr}.lessonbody>.panel:nth-child(2)>.sectionhead:nth-of-type(2),.lessonbody>.panel:nth-child(2)>.output,.lessonbody>.panel:nth-child(2)>.status{grid-column:1;grid-row:auto}.lessonbody>.panel:nth-child(2)>.output{min-height:90px}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{height:auto;top:auto}.side .navlist{grid-template-columns:repeat(5,minmax(0,1fr))}.side .navbtn{min-height:65px}.lessonbody>.panel:nth-child(2){grid-template-columns:1fr}}
+@media(max-width:560px){.side .navlist{grid-template-columns:repeat(3,minmax(0,1fr))}.settingsChoices{grid-template-columns:1fr}.lessonbody>.panel:nth-child(2)>.output{min-height:100px}.CodeMirror{height:280px}.editorfallback{min-height:280px}}
+body.compact-ui .panel{padding:13px}body.compact-ui .layout{gap:12px;padding-top:14px}body.compact-ui .sectionhead{margin-block:14px 8px}
 </style>
 </head>
 <body>
@@ -305,6 +355,7 @@ body[data-theme="light"] .lessonhead h2{color:#26334b}
 <button class="navbtn" id="navCourse" onclick="showCourse()"><svg class="navicon"><use href="#book"/></svg><span>نقشه راه دوره</span></button>
 <button class="navbtn" id="navNotes" onclick="showNotes()"><svg class="navicon"><use href="#notes"/></svg><span>یادداشت‌ها</span></button>
 <button class="navbtn" id="navAbout" onclick="showAbout()"><svg class="navicon"><use href="#info"/></svg><span>درباره آکادمی</span></button>
+<button class="navbtn" id="navSettings" onclick="showSettings()"><svg class="navicon"><use href="#settings"/></svg><span>تنظیمات</span></button>
 </div><div class="sectionhead"><h3>مسیر دوره</h3><small id="sideCount">۰ / ۴۱</small></div><div id="sideChapters"></div></aside>
 <main class="main">
 <section class="dashboard" id="dashboard">
@@ -322,6 +373,18 @@ body[data-theme="light"] .lessonhead h2{color:#26334b}
 </section>
 <section class="lessonview" id="notesView"><div class="panel"><h2>یادداشت‌های من</h2><p class="muted">یادداشت‌هایی که برای درس‌ها ذخیره کرده‌ای.</p><div id="allNotes"></div></div></section>
 <section class="lessonview" id="aboutView"><div class="panel"><h2>درباره آکادمی</h2><p class="lessontext">این نسخه، پایه مستقل آکادمی آموزش Python است. دوره ۴۱ فصل و ۲۴۶ درس دارد و پیشرفت، یادداشت‌ها و قفل‌های آموزشی در حافظه مرورگر همین دستگاه ذخیره می‌شوند.</p><p class="lessontext">اجرای کد با Pyodide و Python 3 در مرورگر انجام می‌شود. ارزیابی فعلی تمرین‌ها بر اساس خروجی مورد انتظار است؛ هنوز ارزیاب هوش مصنوعی، حساب کاربری، همگام‌سازی ابری یا ذخیره‌سازی بین دستگاه‌ها فعال نشده است.</p><p class="lessontext">برای حفظ پیشرفت، از همان مرورگر و دستگاه استفاده کن و داده‌های سایت را پاک نکن.</p></div></section>
+<section class="lessonview" id="settingsView">
+ <div class="panel settingsPanel">
+  <div class="eyebrow">PERSONALIZE YOUR SPACE</div><h2>تنظیمات آکادمی</h2><p class="muted">ظاهر و رفتار محیط یادگیری را مطابق سلیقه‌ات تنظیم کن.</p>
+  <div class="settingsGroup"><h3>ظاهر و پوسته</h3><div class="settingsChoices">
+   <button class="settingChoice" type="button" onclick="applyTheme('light')"><span class="themePreview lightPreview"></span><b>روشن</b><small>سفید و خاکستری مات</small></button>
+   <button class="settingChoice" type="button" onclick="applyTheme('dark')"><span class="themePreview darkPreview"></span><b>تیره</b><small>مشکی و خاکستری عمیق</small></button>
+  </div></div>
+  <div class="settingsGroup"><h3>چیدمان محیط درس</h3><label class="settingRow"><span><b>ویرایشگر تمام‌عرض</b><small>محیط کدنویسی زیر محتوای درس و در عرض کامل نمایش داده شود.</small></span><input id="wideEditorSetting" type="checkbox" checked onchange="setWideEditor(this.checked)"></label><label class="settingRow"><span><b>فشرده‌سازی فاصله‌ها</b><small>کاهش فاصله‌های اضافی برای نمایش محتوای بیشتر.</small></span><input id="compactSetting" type="checkbox" onchange="setCompact(this.checked)"></label></div>
+  <div class="settingsGroup"><h3>راهنمای هوشمند</h3><div class="aiNotice"><b>وضعیت اتصال هوش مصنوعی: هنوز متصل نشده</b><p>این سایت روی GitHub Pages و بدون سرور اجرا می‌شود. برای اتصال واقعی مدل هوش مصنوعی، به یک سرویس backend امن نیاز داریم تا کلید API داخل مرورگر قرار نگیرد. در حال حاضر اجرای Python و بررسی تمرین‌ها محلی است و نباید آن را ارزیابی هوش مصنوعی معرفی کنیم.</p></div></div>
+  <div class="settingsGroup"><h3>اطلاعات ذخیره‌سازی</h3><p class="muted">پیشرفت و یادداشت‌ها در حافظه همین مرورگر ذخیره می‌شوند. پاک‌کردن داده‌های سایت ممکن است آن‌ها را حذف کند.</p><button class="btn secondary" type="button" onclick="exportProgress()">دریافت نسخه پشتیبان پیشرفت</button></div>
+ </div>
+</section>
 </main></div><div class="footer">Python Academy · مسیر یادگیری برنامه‌نویسی و مهندسی نرم‌افزار</div><div class="toast" id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script><script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 <script>
@@ -384,4 +447,12 @@ function applyTheme(theme){
 }
 function toggleTheme(){applyTheme(document.body.dataset.theme==="light"?"dark":"light")}
 (function initTheme(){let saved="dark";try{saved=localStorage.getItem("pythonAcademyTheme")||"dark"}catch(e){}applyTheme(saved)})();
+
+function hideViews(){$("dashboard").classList.add("hide");["lessonView","notesView","aboutView","settingsView"].forEach(x=>$(x)?.classList.remove("show"))}
+function setActiveNav(id){["navHome","navCourse","navNotes","navAbout","navSettings"].forEach(x=>$(x)?.classList.toggle("active",x===id))}
+function showSettings(){setActiveNav("navSettings");hideViews();$("settingsView").classList.add("show");const wide=document.getElementById("wideEditorSetting"),compact=document.getElementById("compactSetting");if(wide)wide.checked=true;if(compact)compact.checked=document.body.classList.contains("compact-ui")}
+function setWideEditor(enabled){document.body.classList.toggle("wide-editor",!!enabled);try{localStorage.setItem("academyWideEditor",enabled?"1":"0")}catch(e){}}
+function setCompact(enabled){document.body.classList.toggle("compact-ui",!!enabled);try{localStorage.setItem("academyCompact",enabled?"1":"0")}catch(e){}}
+function exportProgress(){const data={state,exportedAt:new Date().toISOString(),app:"Python Academy"};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="python-academy-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("نسخه پشتیبان آماده شد.")}
+(function initLayoutPrefs(){try{document.body.classList.toggle("compact-ui",localStorage.getItem("academyCompact")==="1");document.body.classList.toggle("wide-editor",localStorage.getItem("academyWideEditor")!=="0")}catch(e){}})();
 </script></body></html>
