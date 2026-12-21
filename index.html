@@ -323,6 +323,87 @@ body[data-theme="light"] .aiNotice{color:#4b4436}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{height:auto;top:auto}.side .navlist{grid-template-columns:repeat(5,minmax(0,1fr))}.side .navbtn{min-height:65px}.lessonbody>.panel:nth-child(2){grid-template-columns:1fr}}
 @media(max-width:560px){.side .navlist{grid-template-columns:repeat(3,minmax(0,1fr))}.settingsChoices{grid-template-columns:1fr}.lessonbody>.panel:nth-child(2)>.output{min-height:100px}.CodeMirror{height:280px}.editorfallback{min-height:280px}}
 body.compact-ui .panel{padding:13px}body.compact-ui .layout{gap:12px;padding-top:14px}body.compact-ui .sectionhead{margin-block:14px 8px}
+
+/* ===== adaptive device shell + locale-aware direction ===== */
+:root{--page-gutter:clamp(12px,2.4vw,38px);--sidebar-size:clamp(220px,19vw,290px);--panel-gap:clamp(12px,1.5vw,24px)}
+html{width:100%;min-height:100%;overflow-x:hidden}
+body{width:100%;min-width:320px}
+.layout{width:min(100%,1680px);max-width:1680px;padding-inline:var(--page-gutter);grid-template-columns:var(--sidebar-size) minmax(0,1fr);gap:var(--panel-gap)}
+.main{min-width:0;width:100%}
+.side{min-width:0;width:100%;max-width:var(--sidebar-size)}
+.top{padding-inline:var(--page-gutter)}
+.hero,.panel,.stat,.chapter{min-width:0}
+img,video,canvas,pre,table{max-width:100%}
+.lessontext{overflow-wrap:anywhere}
+html[dir="ltr"] body{text-align:left}
+html[dir="ltr"] .navbtn,html[dir="ltr"] .lessonitem{text-align:left}
+html[dir="ltr"] .navbtn:hover{transform:translateX(2px)}
+html[dir="ltr"] .layout{direction:ltr}
+html[dir="ltr"] .side{order:0}
+html[dir="ltr"] .topright{flex-direction:row}
+html[dir="ltr"] .lessontext,html[dir="ltr"] .task,html[dir="ltr"] .status{text-align:left}
+html[dir="ltr"] .toast{left:auto;right:20px}
+[dir="auto"] .lessontext,[dir="auto"] .chapter p,[dir="auto"] .hero p{unicode-bidi:plaintext}
+.lessontext[dir="auto"],.task[dir="auto"],.chapter h3[dir="auto"]{unicode-bidi:plaintext}
+button,input,textarea,select{touch-action:manipulation}
+@media (orientation:portrait) and (max-width:850px){
+ .layout{display:flex;flex-direction:column;gap:12px;padding:12px;width:100%}
+ .side{position:relative;top:auto;order:0;width:100%;max-width:none;height:auto;max-height:none;padding:9px;overflow:visible}
+ .side>h3,.side>.sectionhead,.side>#sideChapters{display:none}
+ .side .navlist{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:6px;padding:2px}
+ .side .navlist::-webkit-scrollbar{display:none}
+ .side .navbtn{flex:1 0 66px;min-width:62px;min-height:62px;margin:0;padding:7px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;white-space:normal}
+ .side .navbtn span{font-size:10px;line-height:1.35}
+ .side .navicon{width:25px;height:25px}
+ .main{width:100%;order:1}
+ .top{height:clamp(56px,8vh,70px)}
+}
+@media (orientation:landscape) and (max-width:950px){
+ .layout{display:grid;grid-template-columns:clamp(150px,21vw,205px) minmax(0,1fr);gap:10px;padding:10px;width:100%;align-items:start}
+ .side{position:sticky;top:72px;height:calc(100dvh - 84px);max-height:none;overflow-y:auto;padding:8px;border-radius:17px}
+ .side>h3{font-size:11px;margin:3px 5px 8px}
+ .side .navlist{display:grid;grid-template-columns:1fr;gap:4px}
+ .side .navbtn{min-height:42px;flex-direction:row;justify-content:flex-start;gap:7px;padding:7px 8px;margin:0;text-align:start}
+ .side .navbtn span{font-size:11px}
+ .side .navicon{width:22px;height:22px}
+ .side>.sectionhead,.side>#sideChapters{display:block}
+ .side #sideChapters{font-size:11px}
+ .main{min-width:0}
+ .hero{padding:clamp(14px,2vw,22px)}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lessonbody{grid-template-columns:1fr}
+ .top{height:58px}
+}
+@media (min-width:951px) and (max-width:1350px){
+ .layout{grid-template-columns:clamp(220px,22vw,270px) minmax(0,1fr)}
+ .lessonbody{grid-template-columns:minmax(0,1fr)}
+ .lessonbody>.panel:nth-child(2){max-width:none}
+}
+@media (min-width:1351px){
+ .layout{grid-template-columns:clamp(250px,18vw,300px) minmax(0,1fr);gap:clamp(20px,1.8vw,30px)}
+ .hero{padding:clamp(28px,2.5vw,44px)}
+ .coursegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lessonbody{grid-template-columns:minmax(0,1fr) minmax(360px,.9fr)}
+}
+@media (min-width:1700px){
+ .layout{max-width:1800px;grid-template-columns:300px minmax(0,1fr)}
+ .main{max-width:1420px}
+}
+@media (max-width:430px) and (orientation:portrait){
+ .top{padding-inline:12px;gap:8px}
+ .brand{font-size:12px;letter-spacing:.4px}
+ .brand:before{width:29px;height:29px}
+ .topright{gap:6px}
+ .pill{font-size:9px;padding:6px 8px}
+ .layout{padding:8px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .stat{padding:9px 6px}
+ .stat strong{font-size:17px}
+ .stat span{font-size:9px}
+ .hero h1{font-size:clamp(21px,6vw,27px)}
+ .side .navbtn{flex-basis:58px;min-width:55px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -380,7 +461,7 @@ body.compact-ui .panel{padding:13px}body.compact-ui .layout{gap:12px;padding-top
    <button class="settingChoice" type="button" onclick="applyTheme('light')"><span class="themePreview lightPreview"></span><b>روشن</b><small>سفید و خاکستری مات</small></button>
    <button class="settingChoice" type="button" onclick="applyTheme('dark')"><span class="themePreview darkPreview"></span><b>تیره</b><small>مشکی و خاکستری عمیق</small></button>
   </div></div>
-  <div class="settingsGroup"><h3>چیدمان محیط درس</h3><label class="settingRow"><span><b>ویرایشگر تمام‌عرض</b><small>محیط کدنویسی زیر محتوای درس و در عرض کامل نمایش داده شود.</small></span><input id="wideEditorSetting" type="checkbox" checked onchange="setWideEditor(this.checked)"></label><label class="settingRow"><span><b>فشرده‌سازی فاصله‌ها</b><small>کاهش فاصله‌های اضافی برای نمایش محتوای بیشتر.</small></span><input id="compactSetting" type="checkbox" onchange="setCompact(this.checked)"></label></div>
+  <div class="settingsGroup"><h3>زبان و جهت نوشتار</h3><label class="settingRow"><span><b>جهت رابط کاربری</b><small>راست‌به‌چپ برای فارسی و چپ‌به‌راست برای انگلیسی و زبان‌های مشابه.</small></span><select id="directionSetting" onchange="setReadingDirection(this.value)"><option value="auto">خودکار (پیش‌فرض فارسی)</option><option value="rtl">راست‌به‌چپ</option><option value="ltr">چپ‌به‌راست</option></select></label></div><div class="settingsGroup"><h3>چیدمان محیط درس</h3><label class="settingRow"><span><b>ویرایشگر تمام‌عرض</b><small>محیط کدنویسی زیر محتوای درس و در عرض کامل نمایش داده شود.</small></span><input id="wideEditorSetting" type="checkbox" checked onchange="setWideEditor(this.checked)"></label><label class="settingRow"><span><b>فشرده‌سازی فاصله‌ها</b><small>کاهش فاصله‌های اضافی برای نمایش محتوای بیشتر.</small></span><input id="compactSetting" type="checkbox" onchange="setCompact(this.checked)"></label></div>
   <div class="settingsGroup"><h3>راهنمای هوشمند</h3><div class="aiNotice"><b>وضعیت اتصال هوش مصنوعی: هنوز متصل نشده</b><p>این سایت روی GitHub Pages و بدون سرور اجرا می‌شود. برای اتصال واقعی مدل هوش مصنوعی، به یک سرویس backend امن نیاز داریم تا کلید API داخل مرورگر قرار نگیرد. در حال حاضر اجرای Python و بررسی تمرین‌ها محلی است و نباید آن را ارزیابی هوش مصنوعی معرفی کنیم.</p></div></div>
   <div class="settingsGroup"><h3>اطلاعات ذخیره‌سازی</h3><p class="muted">پیشرفت و یادداشت‌ها در حافظه همین مرورگر ذخیره می‌شوند. پاک‌کردن داده‌های سایت ممکن است آن‌ها را حذف کند.</p><button class="btn secondary" type="button" onclick="exportProgress()">دریافت نسخه پشتیبان پیشرفت</button></div>
  </div>
@@ -450,9 +531,27 @@ function toggleTheme(){applyTheme(document.body.dataset.theme==="light"?"dark":"
 
 function hideViews(){$("dashboard").classList.add("hide");["lessonView","notesView","aboutView","settingsView"].forEach(x=>$(x)?.classList.remove("show"))}
 function setActiveNav(id){["navHome","navCourse","navNotes","navAbout","navSettings"].forEach(x=>$(x)?.classList.toggle("active",x===id))}
-function showSettings(){setActiveNav("navSettings");hideViews();$("settingsView").classList.add("show");const wide=document.getElementById("wideEditorSetting"),compact=document.getElementById("compactSetting");if(wide)wide.checked=true;if(compact)compact.checked=document.body.classList.contains("compact-ui")}
+function showSettings(){setActiveNav("navSettings");hideViews();$("settingsView").classList.add("show");const wide=document.getElementById("wideEditorSetting"),compact=document.getElementById("compactSetting");if(wide)wide.checked=true;if(compact)compact.checked=document.body.classList.contains("compact-ui");const direction=document.getElementById("directionSetting");if(direction)direction.value=document.body.dataset.directionMode||"auto"}
 function setWideEditor(enabled){document.body.classList.toggle("wide-editor",!!enabled);try{localStorage.setItem("academyWideEditor",enabled?"1":"0")}catch(e){}}
 function setCompact(enabled){document.body.classList.toggle("compact-ui",!!enabled);try{localStorage.setItem("academyCompact",enabled?"1":"0")}catch(e){}}
 function exportProgress(){const data={state,exportedAt:new Date().toISOString(),app:"Python Academy"};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="python-academy-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("نسخه پشتیبان آماده شد.")}
 (function initLayoutPrefs(){try{document.body.classList.toggle("compact-ui",localStorage.getItem("academyCompact")==="1");document.body.classList.toggle("wide-editor",localStorage.getItem("academyWideEditor")!=="0")}catch(e){}})();
+
+function setReadingDirection(mode){
+ const dir=mode==="rtl"?"rtl":mode==="ltr"?"ltr":"auto";
+ const finalDir=dir==="auto"?"rtl":dir;
+ document.documentElement.dir=finalDir;
+ document.documentElement.lang=finalDir==="rtl"?"fa":"en";
+ document.body.dataset.directionMode=dir;
+ try{localStorage.setItem("academyDirection",dir)}catch(e){}
+ const sel=document.getElementById("directionSetting");if(sel)sel.value=dir;
+ document.querySelectorAll(".lessontext,.task,.chapter h3,.chapter p").forEach(el=>{if(el.dataset.keepDir!=="ltr")el.dir="auto"});
+}
+(function initAdaptiveShell(){
+ let mode="auto";try{mode=localStorage.getItem("academyDirection")||"auto"}catch(e){}
+ setReadingDirection(mode);
+ document.querySelectorAll(".lessontext,.task,.chapter h3,.chapter p").forEach(el=>el.dir="auto");
+ const update=()=>{document.body.dataset.orientation=matchMedia("(orientation: portrait)").matches?"portrait":"landscape";document.body.dataset.viewport=innerWidth<600?"phone":innerWidth<950?"tablet":innerWidth<1350?"laptop":"desktop"};
+ update();addEventListener("resize",update,{passive:true});addEventListener("orientationchange",update,{passive:true});
+})();
 </script></body></html>
