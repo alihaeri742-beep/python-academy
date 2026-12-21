@@ -51,7 +51,7 @@ const examples=[
 ['word = "Python"\nprint(len(word))','word = "Python"\nprint(word[0])','word = "python"\nprint(word.upper())']
 ];
 const outputFor=(c,l)=>{if(c===0&&l===0)return"الگوریتم یعنی مجموعه‌ای از گام‌ها";if(c===0&&l===1)return"Python 3";if(c===0&&l===2)return"Hello, Python!";if(c===1&&l===0)return"Ali";if(c===1&&l===1)return"20";if(c===1&&l===2)return"True";if(c===2&&l===0)return"سلام";if(c===2&&l===1)return"15";if(c===2&&l===2)return"سلام Ali";if(c===3&&l===0)return"بزرگ‌تر";if(c===3&&l===1)return"عالی";if(c===3&&l===2)return"True";if(c===4&&l===0)return"1\n2\n3";if(c===4&&l===1)return"1\n2\n3";if(c===4&&l===2)return"0\n1\n2";if(c===5&&l===0)return"6";if(c===5&&l===1)return"P";if(c===5&&l===2)return"PYTHON";return"درس "+(c+1)+" - "+(l+1)};
-const defaultCode=(c,l)=>{const samples=examples[c]?.[l];if(samples)return samples;return 'print("درس '+(c+1)+' - '+(l+1)+'")'};
+const defaultCode=(c,l)=>{const samples=examples[c]?.[l];if(samples)return samples;return "print('درس "+(c+1)+" - "+(l+1)+"')"};
 const expected=(c,l)=>{if(c<6)return outputFor(c,l);return"درس "+(c+1)+" - "+(l+1)};
 let state=JSON.parse(localStorage.getItem("pyacademy-v1")||'{"done":{},"projects":{},"notes":{},"last":[0,0]}');
 let pyodide=null,editor=null,currentC=0,currentL=0,lastOutput="",runtimePromise=null;
