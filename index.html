@@ -151,16 +151,31 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
  .footer{padding:25px 12px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Premium tactile controls + custom icon language */
+.navbtn{display:flex;align-items:center;gap:13px;text-align:right;width:100%;font-size:14px;font-weight:600;letter-spacing:0;min-height:54px;padding:10px 13px}
+.navbtn .navicon{width:31px;height:31px;flex:0 0 31px;overflow:visible;filter:drop-shadow(0 4px 8px rgba(48,146,255,.24));transition:transform .24s ease,filter .24s ease}
+.navbtn:hover .navicon{transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 5px 12px rgba(104,140,255,.48))}
+.navbtn.active .navicon{filter:drop-shadow(0 0 10px rgba(85,199,255,.65))}
+.navbtn:focus-visible{outline:2px solid #76e6ff;outline-offset:3px}
+.btn,.navbtn,.lessonitem,.chapter{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn{position:relative;overflow:hidden;isolation:isolate;font-weight:700;letter-spacing:.1px;min-height:46px}
+.btn:before{content:"";position:absolute;inset:1px 1px auto;height:48%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.17),transparent);pointer-events:none;z-index:-1}
+.btn:active{transform:translateY(1px) scale(.985);filter:brightness(.96)}
+.btn:disabled,.navbtn:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55);transform:none;box-shadow:none}
+.navbtn.active{font-weight:800}
+@media(max-width:850px){.navbtn{justify-content:center;flex-direction:column;gap:5px;padding:8px 3px}.navbtn .navicon{width:29px;height:29px;flex-basis:29px}.navbtn span{line-height:1.3}}
+@media(prefers-reduced-motion:reduce){.navbtn .navicon,.btn{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="brand">PYTHON <span>ACADEMY</span></div><div class="topright"><span id="saveState">ذخیره‌سازی روی همین دستگاه</span><span class="pill">نسخه ۲.۰ · Glass UI</span></div></header>
 <div class="layout">
 <aside class="side"><h3>فضای یادگیری</h3><div class="navlist">
-<button class="navbtn active" id="navHome" onclick="showDashboard()">⌂ <span>داشبورد</span></button>
-<button class="navbtn" onclick="showCourse()">▤ <span>نقشه راه دوره</span></button>
-<button class="navbtn" onclick="showNotes()">✎ <span>یادداشت‌ها</span></button>
-<button class="navbtn" onclick="showAbout()">ⓘ <span>درباره آکادمی</span></button>
+<button class="navbtn active" id="navHome" onclick="showDashboard()"><svg class="navicon"><use href="assets/academy-icons.svg#home"/></svg><span>داشبورد</span></button>
+<button class="navbtn" id="navCourse" onclick="showCourse()"><svg class="navicon"><use href="assets/academy-icons.svg#book"/></svg><span>نقشه راه دوره</span></button>
+<button class="navbtn" id="navNotes" onclick="showNotes()"><svg class="navicon"><use href="assets/academy-icons.svg#notes"/></svg><span>یادداشت‌ها</span></button>
+<button class="navbtn" id="navAbout" onclick="showAbout()"><svg class="navicon"><use href="assets/academy-icons.svg#info"/></svg><span>درباره آکادمی</span></button>
 </div><div class="sectionhead"><h3>مسیر دوره</h3><small id="sideCount">۰ / ۴۱</small></div><div id="sideChapters"></div></aside>
 <main class="main">
 <section class="dashboard" id="dashboard">
